@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.4</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>poc.redis</groupId>
+    <artifactId>redis-benchmark-poc</artifactId>
+    <version>1.0.0</version>
+    <name>redis-benchmark-poc</name>
+    <description>Jedis / Lettuce / Redisson icin CPU ve memory tuketimi karsilastirma benchmarki</description>
+
+    <properties>
+        <java.version>17</java.version>
+        <!-- Bazi IDE'ler (ozellikle IntelliJ) java.version property'sinden
+             compiler hedefini dogru cikaramayip "JVM target 5" gibi eski bir
+             varsayilana dusebiliyor. maven.compiler.release'i acikca vererek
+             hem mvn CLI'da hem IDE'de ayni hedefi garanti altina aliyoruz. -->
+        <maven.compiler.release>17</maven.compiler.release>
+        <redisson.version>3.37.0</redisson.version>
+    </properties>
+
+    <dependencies>
+        <!-- Temel Spring Boot (DI, CommandLineRunner, application.yml okuma) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter</artifactId>
+        </dependency>
+
+        <!-- Spring Data Redis + Lettuce (default client olarak Lettuce'i getirir) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-redis</artifactId>
+        </dependency>
+
+        <!-- Jedis - Boot'un dependency management'i uzerinden versiyon otomatik gelir -->
+        <dependency>
+            <groupId>redis.clients</groupId>
+            <artifactId>jedis</artifactId>
+        </dependency>
+
+        <!-- Jedis ve Lettuce pooling icin gerekli (Apache Commons Pool2) -->
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-pool2</artifactId>
+        </dependency>
+
+        <!-- Redisson - Spring Boot BOM'unda olmadigi icin versiyon elle veriliyor -->
+        <dependency>
+            <groupId>org.redisson</groupId>
+            <artifactId>redisson</artifactId>
+            <version>${redisson.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+            <!-- Compiler hedefini acikca belirtiyoruz - bazi IDE'ler (ozellikle
+                 IntelliJ'in eski/senkronize olmamis modul ayarlari) sadece
+                 java.version property'sine guvenmeyip varsayilan/eski bir
+                 bytecode hedefine (ornegin 5) dusebiliyor. Bu blok, hem
+                 gercek Maven build'ini hem IDE'nin algilamasini netlestirir. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <release>17</release>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

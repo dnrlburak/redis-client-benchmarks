@@ -1,0 +1,19 @@
+client,scenario,operation_count,memory_delta_mb,cpu_time_ms,wall_time_ms,ops_per_sec
+Jedis,SET buyuk deger,500,0,00,15,63,969,21,515,9
+Jedis,GET buyuk deger,500,0,00,46,88,1149,13,435,1
+Jedis,SET cok key,20000,0,02,0,00,9905,07,2019,2
+Jedis,GET cok key,20000,0,01,31,25,9360,39,2136,7
+Jedis,HSET buyuk hash,10000,0,01,31,25,348,35,28706,9
+Jedis,HGETALL buyuk hash,1,0,00,15,63,347,76,2,9
+Lettuce,SET buyuk deger,500,-0,00,0,00,965,79,517,7
+Lettuce,GET buyuk deger,500,0,59,0,00,1149,72,434,9
+Lettuce,SET cok key,20000,0,02,140,63,10590,18,1888,5
+Lettuce,GET cok key,20000,0,05,62,50,10223,14,1956,3
+Lettuce,HSET buyuk hash,10000,0,84,15,63,350,46,28533,8
+Lettuce,HGETALL buyuk hash,1,2,80,0,00,343,48,2,9
+Redisson,SET buyuk deger,500,-0,06,15,63,966,93,517,1
+Redisson,GET buyuk deger,500,8,32,15,63,1232,34,405,7
+Redisson,SET cok key,20000,-9,78,156,25,10904,99,1834,0
+Redisson,GET cok key,20000,-0,06,312,50,11038,47,1811,8
+Redisson,HSET buyuk hash,10000,1,88,0,00,389,82,25653,2
+Redisson,HGETALL buyuk hash,1,3,13,31,25,427,87,2,3
